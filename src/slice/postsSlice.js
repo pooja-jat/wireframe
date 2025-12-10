@@ -10,8 +10,8 @@ export const fetchPosts = createAsyncThunk(
       }
       const data = await res.json();
       return data;
-    } catch (error) {
-      return rejectWithValue(error.message);
+    } catch (err) {
+      return rejectWithValue(err.message || "Network error");
     }
   }
 );
@@ -36,9 +36,10 @@ const postsSlice = createSlice({
     builder
       .addCase(fetchPosts.pending, (state) => {
         state.status = "loading";
+         state.error = null;
       })
       .addCase(fetchPosts.fulfilled, (state, action) => {
-        state.status = "success";
+        state.status = "succeeded";
         state.items = action.payload;
       })
       .addCase(fetchPosts.rejected, (state, action) => {
